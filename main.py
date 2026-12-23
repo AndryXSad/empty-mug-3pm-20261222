@@ -17,6 +17,9 @@ TEXT = (
     "Refill me with coffee in five minutes and the spoon walks free."
 )
 
+# The bounty gate accepts one text of 1-160 characters.
+MAX_CHARS = 160
+
 
 def output_path() -> Path:
     """Return entry.txt inside MAKEFUN_OUTPUT_DIR, else /output."""
@@ -25,8 +28,8 @@ def output_path() -> Path:
 
 
 def main() -> None:
-    # The gate accepts 1-160 UTF-8 characters, not only whitespace.
-    assert 1 <= len(TEXT) <= 160 and TEXT.strip()
+    # Guard the gate locally: 1-160 characters, not only whitespace.
+    assert 1 <= len(TEXT) <= MAX_CHARS and TEXT.strip()
     path = output_path()
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(TEXT, encoding="utf-8")
